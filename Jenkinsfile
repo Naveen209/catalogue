@@ -4,8 +4,8 @@ pipeline{
         stage('Install dependencies'){
             steps{
                 sh 'npm install'
-
             }
+        }
         stage('Unit testing'){
             steps{
                 echo 'unit testing will be done here'
