@@ -18,7 +18,17 @@ pipeline{
         // }
         stage('Build artifact'){
             steps{
-                sh 'ls -ltr'
+                sh '''
+                    ls -ltr
+                    rm -f catalogue.zip
+                    zip -r catalogue.zip . \
+                      -x "node_modules/*" \
+                      -x ".git/*" \
+                      -x ".gitignore" \
+                      -x "Jenkinsfile*" \
+                      -x "sonar-project.properties" \
+                      -x "*.zip"
+                '''
             }
 
         }
