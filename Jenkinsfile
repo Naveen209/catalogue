@@ -16,7 +16,7 @@ pipeline{
         //         sh 'sonar-scanner'
         //     }
         // }
-        cd
+    
             
         
     }
