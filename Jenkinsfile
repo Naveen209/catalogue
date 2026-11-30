@@ -11,11 +11,12 @@ pipeline{
                 echo 'unit testing will be done here'
             }
         }
-        stage('sonar scan'){
-            steps{
-                sh 'sonar-scanner'
-            }
-        }
+        // stage('sonar scan'){
+        //     steps{
+        //         sh 'sonar-scanner'
+        //     }
+        // }
+        cd
             
         
     }
