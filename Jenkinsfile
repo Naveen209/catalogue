@@ -32,6 +32,28 @@ pipeline{
             }
 
         }
+
+        stage('Publish to Nexus') {
+            steps {
+                nexusArtifactUploader(
+                    nexusVersion: 'nexus3',
+                    protocol: 'http',
+                    nexusUrl: '172.31.42.70:8081',
+                    groupId: 'com.roboshop',
+                    version: '1.0.0',
+                    repository: 'Catalogue', // Replace with your raw hosted repo name
+                    credentialsId: 'nexus-auth',
+                    artifacts: [
+                        [
+                            artifactId: 'catalogue',
+                            classifier: '',
+                            file: 'catalogue.zip',
+                            type: 'zip'
+                        ]
+                    ]
+                )
+            }
+        }
     
             
         
