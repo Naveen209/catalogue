@@ -16,7 +16,7 @@ pipeline{
         //         sh 'sonar-scanner'
         //     }
         // }
-        stage('Biuld artifact'){
+        stage('Build artifact'){
             steps{
                 sh 'ls -ltr'
             }
