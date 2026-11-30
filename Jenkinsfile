@@ -16,6 +16,12 @@ pipeline{
         //         sh 'sonar-scanner'
         //     }
         // }
+        stage('Biuld artifact'){
+            steps{
+                sh 'ls -ltr'
+            }
+
+        }
     
             
         
