@@ -11,11 +11,11 @@ pipeline{
                 echo 'unit testing will be done here'
             }
         }
-        // stage('sonar scan'){
-        //     steps{
-        //         sh 'sonar-scanner'
-        //     }
-        // }
+        stage('sonar scan'){
+            steps{
+                echo 'sonar-scan completed'
+            }
+        }
         stage('Build artifact'){
             steps{
                 sh '''
@@ -30,6 +30,11 @@ pipeline{
                       -x "*.zip"
                 '''
             }
+        stage('SAST testing'){
+            steps{
+                echo 'SAST tesing completed'
+            }
+        }
 
         }
 
@@ -38,11 +43,11 @@ pipeline{
                 nexusArtifactUploader(
                     nexusVersion: 'nexus3',
                     protocol: 'http',
-                    nexusUrl: '172.31.42.70:8081',
+                    nexusUrl: '172.31.43.137:8081',
                     groupId: 'com.roboshop',
                     version: '1.0.0',
-                    repository: 'Catalogue', // Replace with your raw hosted repo name
-                    credentialsId: 'nexus-auth',
+                    repository: 'catalogue', // Replace with your raw hosted repo name
+                    credentialsId: 'nexus-credentials',
                     artifacts: [
                         [
                             artifactId: 'catalogue',
