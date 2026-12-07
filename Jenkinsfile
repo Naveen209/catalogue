@@ -1,8 +1,5 @@
 pipeline{
     agent any
-    tools {
-        nodejs 'NodeJS-20'
-    }
     options {
         // Enables ANSI color rendering across the entire pipeline
         ansiColor('xterm')
