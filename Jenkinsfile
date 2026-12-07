@@ -1,6 +1,23 @@
 pipeline{
     agent{label 'Agent'}
+    options {
+        // Enables ANSI color rendering across the entire pipeline
+        ansiColor('xterm')
+    }
+    environment{
+        PROJECT_VERSION = ''
+    }
+
     stages{
+        stage('get version'){
+            steps{
+                script{
+                    def packageJson = readJSON file: 'package.json'
+                    env.PROJECT_VERSION = packageJson.version
+                }
+                echo "Detected Project Version: ${env.PROJECT_VERSION}"
+            }
+        }
         stage('Install dependencies'){
             steps{
                 sh 'npm install'
