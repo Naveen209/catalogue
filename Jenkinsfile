@@ -1,5 +1,5 @@
 pipeline{
-    agent{label 'Agent'}
+    agent any
     options {
         // Enables ANSI color rendering across the entire pipeline
         ansiColor('xterm')
@@ -47,12 +47,11 @@ pipeline{
                       -x "*.zip"
                 '''
             }
+        }
         stage('SAST testing'){
             steps{
                 echo 'SAST tesing completed'
             }
-        }
-
         }
 
         stage('Publish to Nexus') {
@@ -62,7 +61,7 @@ pipeline{
                     protocol: 'http',
                     nexusUrl: '172.31.43.137:8081',
                     groupId: 'com.roboshop',
-                    version: '1.0.0',
+                    version: "${env.PROJECT_VERSION}",
                     repository: 'catalogue', // Replace with your raw hosted repo name
                     credentialsId: 'nexus-credentials',
                     artifacts: [
