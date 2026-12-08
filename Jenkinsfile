@@ -12,10 +12,11 @@ pipeline{
         stage('get version'){
             steps{
                 script{
-                    def packageJson = readJSON file: 'package.json'
-                    env.PROJECT_VERSION = packageJson.version
+                    def packageJson = readJSON (file: 'package.json')
+                    PROJECT_VERSION = packageJson.version
+                    echo "Detected project version: ${PROJECT_VERSION}"
                 }
-                echo "Detected Project Version: ${env.PROJECT_VERSION}"
+                
             }
         }
         stage('Install dependencies'){
@@ -61,7 +62,7 @@ pipeline{
                     protocol: 'http',
                     nexusUrl: '172.31.43.137:8081',
                     groupId: 'com.roboshop',
-                    version: "${env.PROJECT_VERSION}",
+                    version: "${PROJECT_VERSION}",
                     repository: 'catalogue', // Replace with your raw hosted repo name
                     credentialsId: 'nexus-credentials',
                     artifacts: [
@@ -75,9 +76,31 @@ pipeline{
                 )
             }
         }
+
+        stage('Deploy the application'){
+            steps{
+                script {
+                    // Upstream pauses here until downstream finishes
+                    def downstreamBuild = build job: "../catalogue-deploy",
+                                                wait: true,
+                                                parameters: [
+                                                   string(name: 'VERSION', value: "${PROJECT_VERSION}") // Or your extracted package.json version variable
+                                                ]
+                    
+                    echo "Downstream finished with status: ${downstreamBuild.result}"
+                }
+            }
+
+        }
     
             
         
+    }
+    post {
+        always {
+            echo 'Cleaning up workspace...'
+            cleanWs()
+        }
     }
 }
 
